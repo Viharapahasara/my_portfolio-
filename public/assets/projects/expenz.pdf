@@ -1,0 +1,46 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >> endobj
+4 0 obj << /Length 1979 >>
+stream
+0.08 0.08 0.10 rg 0 710 612 132 re f
+0.95 0.40 0.13 rg 48 710 516 4 re f
+BT /F2 10 Tf 0.95 0.40 0.13 rg 48 796 Td (MOBILE APP  -  PERSONAL FINANCE TRACKER) Tj ET
+BT /F2 24 Tf 1 1 1 rg 48 762 Td (Expenz) Tj ET
+BT /F1 10 Tf 0.78 0.78 0.82 rg 48 734 Td (Vihara Pahasara  |  Flutter  -  Dart  -  SharedPreferences  -  Charts  |  2025) Tj ET
+BT /F2 11 Tf 0.95 0.40 0.13 rg 48 668 Td (PROJECT OVERVIEW) Tj ET
+BT /F1 11.5 Tf 0.14 0.14 0.16 rg 48 648 Td (Personal finance and expense tracker with custom shared-preference configurations) Tj ET
+BT /F1 11.5 Tf 0.14 0.14 0.16 rg 48 631 Td (and visual spending analytics charts.) Tj ET
+BT /F2 11 Tf 0.95 0.40 0.13 rg 48 598 Td (ARCHITECTURE & ENGINEERING HIGHLIGHTS) Tj ET
+0.95 0.40 0.13 rg 52 581 4 4 re f
+BT /F1 11 Tf 0.18 0.18 0.21 rg 66 578 Td (Custom SharedPreferences configuration layer for recurring budgets, categories,) Tj ET
+BT /F1 11 Tf 0.18 0.18 0.21 rg 66 562 Td (and currency settings.) Tj ET
+0.95 0.40 0.13 rg 52 543 4 4 re f
+BT /F1 11 Tf 0.18 0.18 0.21 rg 66 540 Td (Interactive spending analytics charts breaking down monthly inflows and category) Tj ET
+BT /F1 11 Tf 0.18 0.18 0.21 rg 66 524 Td (expenses.) Tj ET
+0.95 0.40 0.13 rg 52 505 4 4 re f
+BT /F1 11 Tf 0.18 0.18 0.21 rg 66 502 Td (Built following modular Flutter course architecture and clean Git commit) Tj ET
+BT /F1 11 Tf 0.18 0.18 0.21 rg 66 486 Td (history.) Tj ET
+BT /F2 11 Tf 0.95 0.40 0.13 rg 48 450 Td (PROJECT LINKS & RESOURCES) Tj ET
+BT /F1 10.5 Tf 0.25 0.25 0.30 rg 48 430 Td (App Release / Download: https://github.com/Viharapahasara/expenz-DP-flutter-Course/releases) Tj ET
+BT /F1 10.5 Tf 0.25 0.25 0.30 rg 48 414 Td (GitHub Repository: https://github.com/Viharapahasara/expenz-DP-flutter-Course) Tj ET
+BT /F1 10.5 Tf 0.25 0.25 0.30 rg 48 398 Td (Contact: hmviharapahasara@gmail.com  |  Colombo, Sri Lanka) Tj ET
+0.86 0.86 0.89 rg 48 56 516 1 re f
+BT /F1 9 Tf 0.45 0.45 0.50 rg 48 38 Td (Generated Project Brief - Vihara Pahasara Portfolio 2026) Tj ET
+endstream endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+6 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000002282 00000 n 
+0000002352 00000 n 
+trailer << /Size 7 /Root 1 0 R >>
+startxref
+2427
+%%EOF
