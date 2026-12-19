@@ -442,22 +442,38 @@ export const SKILL_GROUPS: SkillGroup[] = [
 export const PROJECTS: ProjectItem[] = [
   // ==================== MOBILE & WEB DEV PROJECTS ====================
   {
-    id: 'notes-sphere',
-    title: 'Notes Sphere',
+  id: 'daily-flow',
+  title: 'DailyFlow',
+  category: 'mobile-web',
+  kind: 'app',
+  kindLabel: 'MOBILE APP',
+  stack: ['Flutter', 'Dart', 'Hive', 'Provider', 'GitHub'],
+  year: '2026',
+  accent: '#2D6A4F',
+  repoUrl: 'https://github.com/Viharapahasara/DailyFlow',
+  downloadUrl: 'https://github.com/Viharapahasara/DailyFlow/releases',
+  pdfUrl: '/assets/projects/daily-flow.pdf',
+  coverImage: notesSphereCover,
+  visualType:  'notes-sphere',
+  summary:
+    'A sleek, offline-first note-taking and daily task management mobile app built with Flutter and Hive, featuring categorized notes, real-time search, progress tracking, and a Forest & Sage Green dual Light/Dark UI.',
+},
+ /* {
+    id: 'blueprint-studio',
+    title: 'BLUEPRINT Studio',
     category: 'mobile-web',
-    kind: 'app',
-    kindLabel: 'MOBILE APP',
-    stack: ['Flutter', 'Dart', 'Hive NoSQL', 'GitHub'],
-    year: '2025',
-    accent: '#FF5722',
-    repoUrl: 'https://github.com/Viharapahasara/Note-sphere',
-    downloadUrl: 'https://github.com/Viharapahasara/Note-sphere/releases',
-    pdfUrl: '/assets/projects/notes-sphere.pdf',
-    coverImage: notesSphereCover,
-    visualType: 'notes-sphere',
+    kind: 'website',
+    kindLabel: 'COLLABORATION',
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'SEO', 'GEO'],
+    year: '2026',
+    accent: '#2563EB',
+    liveUrl: 'https://inblueprintstudio.com',
+    pdfUrl: 'https://drive.google.com/file/d/1uWIkc2hVfRlIRsa2U6oG-p4D7h8wGfX0/view?usp=drive_link',
+    coverImage: 'https://drive.google.com/file/d/1fAfDgWJPPOXsko8XyT5CUcwj29Z8vJOZ/view?usp=drive_link',
     summary:
-      'High-performance offline note-taking mobile application with structured Hive NoSQL boxes for categorized notes and daily to-dos.',
-  },
+      'Responsive, SEO- and GEO-optimized website built in a private collaboration for Colombo creative studio BLUEPRINT Studio, featuring a midnight-navy dark theme, interactive media archive, and direct lead-generation flow.',
+  },*/
+
   
 
   // ==================== UI & UX PROJECTS (Dedicated Card -> Detail Grid + PDF Page) ====================
@@ -591,6 +607,7 @@ export function getSocialProfiles(): SocialProfileLink[] {
 
 export const SEO_CONFIG = {
   siteName: 'Vihara Pahasara',
+  siteUrl: 'https://viharapahasara.xyz',
   defaultTitle: 'Vihara Pahasara — Student & Freelance Developer',
   defaultDescription:
     'Vihara Pahasara is a student & freelance developer in Colombo, Sri Lanka building Flutter apps, websites, UI/UX, and ML projects. View work & GitHub.',
@@ -666,7 +683,7 @@ export const SEO_CONFIG = {
     {
       question: 'What notable projects has Vihara Pahasara built?',
       answer:
-        'Key projects include Notes Sphere (an offline Flutter & Hive NoSQL note-taking and to-do app), DailyFlow mobile UI/UX flow architecture, responsive client website builds such as BLUEPRINT Studio (inblueprintstudio.com), and Scikit-Learn ML classification practice workflows.',
+        'Key projects include DailyFlow (an offline-first Flutter & Hive note-taking and daily task management app), BLUEPRINT Studio (an SEO- and GEO-optimized website built for a Colombo creative studio at inblueprintstudio.com), Mobile UI & Flow Architecture, and Scikit-Learn ML classification practice workflows.',
     },
   ],
 };

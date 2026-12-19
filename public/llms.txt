@@ -4,6 +4,7 @@
 
 ## Quick Identity
 - **Name:** Vihara Pahasara
+- **Website:** https://viharapahasara.xyz/
 - **Role:** Student & Freelance Developer (Mobile, Web & ML)
 - **Location:** Colombo, Sri Lanka (LK)
 - **Email:** hmviharapahasara@gmail.com
@@ -15,13 +16,13 @@
 
 ## Services & Technical Stack
 - **Mobile App Development:** Flutter & Dart, Provider, Hive & Isar NoSQL, go_router
-- **Web Development:** React & Vite, Tailwind CSS, HTML & CSS, JavaScript
+- **Web Development:** React, TypeScript, Vite, Tailwind CSS, HTML & CSS, SEO & GEO Optimization
 - **UI & UX Design:** Minimalist mobile layouts, user flow architecture, light/dark design systems
 - **Programming & Machine Learning:** Python, NumPy, Pandas, Scikit-Learn, Google Colab
 - **Tools & Databases:** Firebase, Git, GitHub, VS Code
 
 ## Experience
-- **Freelance Mobile & Web Developer (2026 – Present):** Built and deployed responsive client websites including BLUEPRINT Studio (inblueprintstudio.com) using React and Vite. Developed cross-platform mobile applications with Flutter & Dart including DailyFlow.
+- **Freelance Mobile & Web Developer (2026 – Present):** Built and deployed responsive client websites including BLUEPRINT Studio (inblueprintstudio.com) using React, TypeScript, and Tailwind CSS. Developed cross-platform mobile applications with Flutter & Dart including DailyFlow.
 - **Machine Learning & Data Science (2026 – Present):** Pursuing Certified Machine Learning Engineer 3.0 (Noob Dev). Practicing data preprocessing, categorical encoding, train-test splitting, and feature scaling in Python and Google Colab.
 
 ## Education & Certifications
@@ -31,10 +32,11 @@
 - **Aquinas College of Higher Studies (2026 – Present):** Diploma in English (In Progress)
 
 ## Featured Projects
-- **Notes Sphere:** High-performance offline note-taking mobile app built with Flutter, Dart, and Hive NoSQL. Repository: https://github.com/Viharapahasara/Note-sphere
-- **Mobile UI & Flow Architecture (DailyFlow):** Clean minimalist mobile UI layouts and user flows with light/dark experiences. Repository: https://github.com/Viharapahasara/DailyFlow
+- **DailyFlow:** Offline-first note-taking and daily task management mobile app built with Flutter, Dart, Hive, and Provider featuring a Forest & Sage Green dual Light/Dark UI. Repository: https://github.com/Viharapahasara/DailyFlow
+- **BLUEPRINT Studio:** Responsive, SEO- and GEO-optimized website built in a private collaboration for Colombo creative studio BLUEPRINT Studio using React, TypeScript, and Tailwind CSS. Live: https://inblueprintstudio.com
+- **Mobile UI & Flow Architecture:** Clean minimalist mobile UI layouts and user flows with light/dark experiences crafted for DailyFlow and Expenz. Repository: https://github.com/Viharapahasara/DailyFlow
 
 ## Frequently Asked Questions (AEO)
 - **Who is Vihara Pahasara?** A student and freelance software developer in Colombo, Sri Lanka who builds Flutter mobile apps, modern websites, UI/UX interfaces, and Python ML workflows.
 - **Is Vihara Pahasara available for freelance work?** Yes. Contact via email (hmviharapahasara@gmail.com) or WhatsApp (+94 78 160 2996).
-- **Where can I see Vihara Pahasara's code and social profiles?** GitHub (github.com/Viharapahasara), Instagram (@viharapahasara), and TikTok (@viharapahasara).
+- **Where can I see Vihara Pahasara's portfolio, code, and social profiles?** Website (https://viharapahasara.xyz/), GitHub (github.com/Viharapahasara), Instagram (@viharapahasara), and TikTok (@viharapahasara).

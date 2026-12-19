@@ -160,8 +160,8 @@ export function applySectionSeo(
 ) {
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-  const baseOrigin = window.location.origin;
-  const canonicalUrl = `${baseOrigin}${window.location.pathname}`;
+  const baseOrigin = (SEO_CONFIG.siteUrl || window.location.origin).replace(/\/+$/, '');
+  const canonicalUrl = `${baseOrigin}/`;
   const imageUrl = SEO_CONFIG.ogImagePath.startsWith('http')
     ? SEO_CONFIG.ogImagePath
     : `${baseOrigin}${SEO_CONFIG.ogImagePath}`;

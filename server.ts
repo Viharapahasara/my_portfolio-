@@ -13,20 +13,18 @@ const IMAGE_EXT_RE = /\.(webp|png|jpe?g|gif|avif|bmp)$/i;
 const VIDEO_EXT_RE = /\.(mp4|webm|mov|m4v|ogg)$/i;
 const PDF_EXT_RE = /\.pdf$/i;
 
-function resolveBaseUrl(req: express.Request): string {
+const CANONICAL_SITE_URL = 'https://viharapahasara.xyz';
+
+function resolveBaseUrl(_req: express.Request): string {
   const configured = process.env.APP_URL?.trim();
   if (configured) {
     try {
       return new URL(configured).origin;
     } catch {
-      // Fallback to request origin
+      // Fallback to canonical domain
     }
   }
-  const forwardedProto = req.get('x-forwarded-proto')?.split(',')[0]?.trim().toLowerCase();
-  const proto = forwardedProto === 'https' || forwardedProto === 'http' ? forwardedProto : req.protocol === 'https' ? 'https' : 'http';
-  const rawHost = req.get('x-forwarded-host')?.split(',')[0]?.trim() || req.get('host') || '';
-  const safeHost = /^[a-zA-Z0-9.-]+(?::\d{1,5})?$/.test(rawHost) ? rawHost : '';
-  return safeHost ? `${proto}://${safeHost}` : `http://localhost:${PORT}`;
+  return CANONICAL_SITE_URL;
 }
 
 function injectSeoUrls(html: string, baseUrl: string): string {
