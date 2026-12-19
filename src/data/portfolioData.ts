@@ -110,8 +110,8 @@ export const PROFILE = {
   initials: 'VP',
 
   // Your current job title / headline role
-  role: 'freelance | student ',
-  subRole: '',
+  role: 'Student & Freelance Developer',
+  subRole: 'Mobile, Web & ML',
   year: '2026',
   location: 'Colombo, Sri Lanka',
 
@@ -121,10 +121,14 @@ export const PROFILE = {
   githubHandle: 'github.com/Viharapahasara',
   githubUrl: 'https://github.com/Viharapahasara',
 
-  // Social links shown as color icons in the Contact popup (leave '' to hide any icon)
+  // Social links shown in Contact popup, Footer & SEO JSON-LD sameAs (leave '' to hide any icon)
   whatsappUrl: 'https://wa.me/94781602996',
   instagramUrl: 'https://instagram.com/viharapahasara',
   tiktokUrl: 'https://tiktok.com/@viharapahasara',
+  linkedinUrl: '',
+  facebookUrl: '',
+  xUrl: '',
+  youtubeUrl: '',
 
   // Profile avatar photo & CV PDF path (files inside public/assets/...)
   avatarUrl: '/assets/aistudio/Gemini_Generated_Image_y3v6uy3v6uy3v6uy_56936a14.webp',
@@ -133,7 +137,7 @@ export const PROFILE = {
 
   // About Me Bio & Quote cards
   summary:
-    'Passionate Junior Software Developer with hands-on experience in building cross-platform mobile apps using Flutter and Dart, alongside web and automation tools. Strong foundation in computer science fundamentals, self-driven learning, and problem-solving.',
+    'Student and freelance developer in Colombo, Sri Lanka building cross-platform mobile apps with Flutter and Dart, modern responsive websites, clean UI/UX interfaces, and Python machine learning projects. Strong foundation in computer science fundamentals, self-driven learning, and problem-solving.',
   quote:
     'Good software feels effortless on the surface because every layer underneath is deliberate.',
   focusTags: ['Mobile & Web Dev', 'UI & UX Systems', 'ML & Python'],
@@ -257,7 +261,7 @@ export const SUBPAGE_HERO_COPY: Record<
     labelThin: 'Me',
     giantTitle: 'ABOUT ME',
     cutoutImage: SUBPAGE_CUTOUT_URLS.about,
-    cutoutAlt: 'Vihara Pahasara — Junior Software Developer cutout',
+    cutoutAlt: 'Vihara Pahasara — Student & Freelance Developer cutout',
     taglinePrefix: 'Always exploring new ideas and turning them into ',
     taglineHighlight: 'real projects.',
     stats: '4+ PROJECTS | 2025+ FREELANCE',
@@ -560,3 +564,110 @@ export const PROJECTS: ProjectItem[] = [
   },
   */
 ];
+
+/* -------------------------------------------------------------------------- */
+/*  9. SEO, GEO, AEO & SOCIAL IDENTITY CONFIG                                 */
+/* -------------------------------------------------------------------------- */
+
+export interface SocialProfileLink {
+  id: 'github' | 'whatsapp' | 'instagram' | 'tiktok' | 'linkedin' | 'facebook' | 'x' | 'youtube';
+  label: string;
+  url: string;
+}
+
+export function getSocialProfiles(): SocialProfileLink[] {
+  const candidates: SocialProfileLink[] = [
+    {id: 'github', label: 'GitHub', url: PROFILE.githubUrl},
+    {id: 'instagram', label: 'Instagram', url: PROFILE.instagramUrl},
+    {id: 'tiktok', label: 'TikTok', url: PROFILE.tiktokUrl},
+    {id: 'whatsapp', label: 'WhatsApp', url: PROFILE.whatsappUrl},
+    {id: 'linkedin', label: 'LinkedIn', url: PROFILE.linkedinUrl},
+    {id: 'facebook', label: 'Facebook', url: PROFILE.facebookUrl},
+    {id: 'x', label: 'X', url: PROFILE.xUrl},
+    {id: 'youtube', label: 'YouTube', url: PROFILE.youtubeUrl},
+  ];
+  return candidates.filter((item) => Boolean(item.url && item.url.trim()));
+}
+
+export const SEO_CONFIG = {
+  siteName: 'Vihara Pahasara',
+  defaultTitle: 'Vihara Pahasara — Student & Freelance Developer',
+  defaultDescription:
+    'Vihara Pahasara is a student & freelance developer in Colombo, Sri Lanka building Flutter apps, websites, UI/UX, and ML projects. View work & GitHub.',
+  ogImagePath: PROFILE.avatarUrl,
+  locale: 'en_LK',
+  city: 'Colombo',
+  region: 'LK-1',
+  country: 'Sri Lanka',
+  countryCode: 'LK',
+  geoPosition: '6.9271;79.8612',
+  icbm: '6.9271, 79.8612',
+  keywords: [
+    'Vihara Pahasara',
+    'Student Developer Sri Lanka',
+    'Freelance Developer Colombo',
+    'Freelance Flutter Developer',
+    'Mobile App Developer Sri Lanka',
+    'Web Developer Colombo',
+    'React & Vite Freelancer',
+    'UI/UX Designer Sri Lanka',
+    'Python & Machine Learning Student',
+    'Notes Sphere',
+    'DailyFlow',
+  ],
+  sectionMeta: {
+    home: {
+      title: 'Vihara Pahasara — Student & Freelance Developer',
+      description:
+        'Vihara Pahasara is a student & freelance developer in Colombo, Sri Lanka building Flutter apps, websites, UI/UX, and ML projects. View work & GitHub.',
+    },
+    about: {
+      title: 'About Vihara Pahasara — Student & Freelancer',
+      description:
+        'Learn about Vihara Pahasara, a student & freelance developer at Nalanda College & DP Education IT Campus building mobile, web, and ML projects.',
+    },
+    'mobile-web': {
+      title: 'Mobile & Web Projects — Vihara Pahasara',
+      description:
+        'Explore Flutter mobile apps and responsive React websites by Vihara Pahasara, student & freelance developer in Colombo, Sri Lanka.',
+    },
+    uiux: {
+      title: 'UI & UX Design Work — Vihara Pahasara',
+      description:
+        'Minimalist mobile UI layouts, user flows, and dark/light design systems crafted by Vihara Pahasara for apps like DailyFlow and Expenz.',
+    },
+    ml: {
+      title: 'ML & Data Projects — Vihara Pahasara',
+      description:
+        'Python, NumPy, Pandas, and Scikit-Learn machine learning workflows and data science studies by student developer Vihara Pahasara.',
+    },
+  } satisfies Record<PortfolioSection, {title: string; description: string}>,
+  faqs: [
+    {
+      question: 'Who is Vihara Pahasara?',
+      answer:
+        'Vihara Pahasara is a student and freelance software developer based in Colombo, Sri Lanka. He builds cross-platform mobile apps with Flutter and Dart, responsive websites with React and Vite, clean UI/UX interfaces, and Python machine learning workflows.',
+    },
+    {
+      question: 'What freelance services does Vihara Pahasara offer?',
+      answer:
+        'Vihara Pahasara offers freelance Flutter & Dart mobile app development, responsive website development (React, Vite, Tailwind CSS, HTML/CSS), UI/UX interface craft, and Python automation/data preprocessing scripts.',
+    },
+    {
+      question: 'Where is Vihara Pahasara studying?',
+      answer:
+        'He is an A/L Physical Science student at Nalanda College (2024–2026), completed Python and studies Flutter at DP Education IT Campus, is enrolled in Certified Machine Learning Engineer 3.0 at Noob Dev, and studies Diploma in English at Aquinas College of Higher Studies.',
+    },
+    {
+      question: 'How can I contact or follow Vihara Pahasara?',
+      answer:
+        'You can reach Vihara Pahasara via email at hmviharapahasara@gmail.com, phone/WhatsApp at +94 78 160 2996, GitHub at github.com/Viharapahasara, Instagram at @viharapahasara, or TikTok at @viharapahasara.',
+    },
+    {
+      question: 'What notable projects has Vihara Pahasara built?',
+      answer:
+        'Key projects include Notes Sphere (an offline Flutter & Hive NoSQL note-taking and to-do app), DailyFlow mobile UI/UX flow architecture, responsive client website builds such as BLUEPRINT Studio (inblueprintstudio.com), and Scikit-Learn ML classification practice workflows.',
+    },
+  ],
+};
+

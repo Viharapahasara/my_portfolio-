@@ -13,6 +13,37 @@ const IMAGE_EXT_RE = /\.(webp|png|jpe?g|gif|avif|bmp)$/i;
 const VIDEO_EXT_RE = /\.(mp4|webm|mov|m4v|ogg)$/i;
 const PDF_EXT_RE = /\.pdf$/i;
 
+function resolveBaseUrl(req: express.Request): string {
+  const configured = process.env.APP_URL?.trim();
+  if (configured) {
+    try {
+      return new URL(configured).origin;
+    } catch {
+      // Fallback to request origin
+    }
+  }
+  const forwardedProto = req.get('x-forwarded-proto')?.split(',')[0]?.trim().toLowerCase();
+  const proto = forwardedProto === 'https' || forwardedProto === 'http' ? forwardedProto : req.protocol === 'https' ? 'https' : 'http';
+  const rawHost = req.get('x-forwarded-host')?.split(',')[0]?.trim() || req.get('host') || '';
+  const safeHost = /^[a-zA-Z0-9.-]+(?::\d{1,5})?$/.test(rawHost) ? rawHost : '';
+  return safeHost ? `${proto}://${safeHost}` : `http://localhost:${PORT}`;
+}
+
+function injectSeoUrls(html: string, baseUrl: string): string {
+  const cleanBase = baseUrl.replace(/\/+$/, '');
+  const ogImagePath = '/assets/aistudio/Gemini_Generated_Image_y3v6uy3v6uy3v6uy_56936a14.webp';
+  const ogImageAbs = `${cleanBase}${ogImagePath}`;
+
+  return html
+    .replace(
+      '<!-- seo-canonical-placeholder -->',
+      `<link rel="canonical" href="${cleanBase}/" />`,
+    )
+    .replace('<meta property="og:url" content="" />', `<meta property="og:url" content="${cleanBase}/" />`)
+    .replaceAll(`content="${ogImagePath}"`, `content="${ogImageAbs}"`)
+    .replaceAll(`"image": "${ogImagePath}"`, `"image": "${ogImageAbs}"`);
+}
+
 interface ParsedFolderItem {
   id: string;
   name: string;
@@ -278,11 +309,82 @@ async function startServer() {
     }
   });
 
+  // SEO / GEO / AEO dynamic routes (absolute URLs using APP_URL or request origin)
+  app.get('/robots.txt', (req, res) => {
+    const baseUrl = resolveBaseUrl(req);
+    res.type('text/plain; charset=utf-8').send(
+      [
+        'User-agent: *',
+        'Allow: /',
+        '',
+        '# AI & Generative Engine Crawlers (GEO / AEO)',
+        'User-agent: GPTBot',
+        'Allow: /',
+        '',
+        'User-agent: OAI-SearchBot',
+        'Allow: /',
+        '',
+        'User-agent: ChatGPT-User',
+        'Allow: /',
+        '',
+        'User-agent: ClaudeBot',
+        'Allow: /',
+        '',
+        'User-agent: PerplexityBot',
+        'Allow: /',
+        '',
+        'User-agent: Google-Extended',
+        'Allow: /',
+        '',
+        'User-agent: Applebot-Extended',
+        'Allow: /',
+        '',
+        `Sitemap: ${baseUrl}/sitemap.xml`,
+        '',
+      ].join('\n'),
+    );
+  });
+
+  app.get('/sitemap.xml', (req, res) => {
+    const baseUrl = resolveBaseUrl(req);
+    res.type('application/xml; charset=utf-8').send(
+      [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+        '  <url>',
+        `    <loc>${baseUrl}/</loc>`,
+        '    <lastmod>2026-12-19</lastmod>',
+        '    <changefreq>monthly</changefreq>',
+        '    <priority>1.0</priority>',
+        '  </url>',
+        '</urlset>',
+        '',
+      ].join('\n'),
+    );
+  });
+
+  app.get('/llms.txt', (_req, res) => {
+    const llmsPath =
+      process.env.NODE_ENV === 'production'
+        ? path.resolve(__dirname, 'dist', 'llms.txt')
+        : path.resolve(__dirname, 'public', 'llms.txt');
+    if (fs.existsSync(llmsPath)) {
+      res.type('text/plain; charset=utf-8').sendFile(llmsPath);
+      return;
+    }
+    res.status(404).type('text/plain').send('Not found');
+  });
+
   if (process.env.NODE_ENV === 'production') {
     const distPath = path.resolve(__dirname, 'dist');
-    app.use(express.static(distPath));
-    app.use((_req, res) => {
-      res.sendFile(path.join(distPath, 'index.html'));
+    app.use(express.static(distPath, {index: false}));
+    app.use((req, res) => {
+      const htmlPath = path.join(distPath, 'index.html');
+      const html = fs.readFileSync(htmlPath, 'utf-8');
+      res
+        .status(200)
+        .set({'Content-Type': 'text/html; charset=utf-8'})
+        .send(injectSeoUrls(html, resolveBaseUrl(req)));
     });
   } else {
     const vite = await createViteServer({
@@ -299,7 +401,8 @@ async function startServer() {
         const templatePath = path.resolve(__dirname, 'index.html');
         let html = fs.readFileSync(templatePath, 'utf-8');
         html = await vite.transformIndexHtml(req.originalUrl, html);
-        res.status(200).set({'Content-Type': 'text/html'}).end(html);
+        html = injectSeoUrls(html, resolveBaseUrl(req));
+        res.status(200).set({'Content-Type': 'text/html; charset=utf-8'}).end(html);
       } catch (err) {
         vite.ssrFixStacktrace(err as Error);
         next(err);

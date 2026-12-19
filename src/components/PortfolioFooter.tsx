@@ -3,6 +3,7 @@ import {
   FOOTER_PEEKING_AVATAR_URL,
   HERO_CARDS,
   PROFILE,
+  getSocialProfiles,
   type PortfolioSection,
 } from '../data/portfolioData';
 import {resolveDrivePdfUrl} from '../utils/driveMedia';
@@ -140,7 +141,7 @@ export function PortfolioFooter({
                   <a
                     href={PROFILE.githubUrl}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="me noreferrer"
                     className="inline-flex shrink-0 items-center gap-1.5 font-sans text-xs font-semibold text-[#121212] transition-colors hover:text-[#F26522] lg:text-[11px] xl:text-xs"
                   >
                     <Github className="h-3.5 w-3.5 shrink-0" />
@@ -171,6 +172,24 @@ export function PortfolioFooter({
                     <Download className="h-3.5 w-3.5 shrink-0" />
                     <span>Download CV</span>
                   </a>
+                </div>
+
+                {/* Verified Social Identity Links (crawlable for SEO / GEO / AEO) */}
+                <div className="mt-3 flex flex-wrap items-center gap-2 lg:justify-end">
+                  {getSocialProfiles()
+                    .filter((s) => s.id !== 'github')
+                    .map((social) => (
+                      <a
+                        key={social.id}
+                        href={social.url}
+                        target="_blank"
+                        rel={social.id === 'whatsapp' ? 'noreferrer' : 'me noreferrer'}
+                        className="inline-flex items-center gap-1 rounded-full bg-black/25 px-3 py-1 font-sans text-[11px] font-medium text-white/95 transition-colors hover:bg-[#121212] hover:text-white"
+                      >
+                        <span>{social.label}</span>
+                        <ArrowUpRight className="h-3 w-3 opacity-80" />
+                      </a>
+                    ))}
                 </div>
               </div>
             </div>

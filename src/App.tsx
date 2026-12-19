@@ -4,7 +4,7 @@
  */
 
 import {AnimatePresence, motion, useReducedMotion} from 'motion/react';
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import {HeroDeck} from './components/HeroDeck';
 import {ContactModal, CvModal, ProjectPdfModal} from './components/Modals';
 import {PortfolioFooter} from './components/PortfolioFooter';
@@ -13,6 +13,7 @@ import {AboutView, DisciplineView} from './components/SubViews';
 import {TopNav} from './components/TopNav';
 import {UiUxDetailView, UiUxListView} from './components/UiUxViews';
 import type {PortfolioSection, ProjectItem} from './data/portfolioData';
+import {applySectionSeo} from './utils/seo';
 
 export default function App() {
   const prefersReduced = useReducedMotion();
@@ -24,6 +25,10 @@ export default function App() {
   const [revealStarted, setRevealStarted] = useState(false);
   const [preloaderDone, setPreloaderDone] = useState(false);
   const [isInitialHeroBoot, setIsInitialHeroBoot] = useState(true);
+
+  useEffect(() => {
+    applySectionSeo(activeSection, selectedUiUxProject);
+  }, [activeSection, selectedUiUxProject]);
 
   const handleNavigate = (section: PortfolioSection) => {
     setIsInitialHeroBoot(false);

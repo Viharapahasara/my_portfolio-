@@ -1,0 +1,40 @@
+# Vihara Pahasara — Student & Freelance Developer
+
+> Vihara Pahasara is a student and freelance developer based in Colombo, Sri Lanka, specializing in Flutter & Dart mobile apps, responsive React websites, minimalist UI/UX interfaces, and Python machine learning projects.
+
+## Quick Identity
+- **Name:** Vihara Pahasara
+- **Role:** Student & Freelance Developer (Mobile, Web & ML)
+- **Location:** Colombo, Sri Lanka (LK)
+- **Email:** hmviharapahasara@gmail.com
+- **Phone / WhatsApp:** +94 78 160 2996
+- **GitHub:** https://github.com/Viharapahasara
+- **Instagram:** https://instagram.com/viharapahasara
+- **TikTok:** https://tiktok.com/@viharapahasara
+- **WhatsApp Direct:** https://wa.me/94781602996
+
+## Services & Technical Stack
+- **Mobile App Development:** Flutter & Dart, Provider, Hive & Isar NoSQL, go_router
+- **Web Development:** React & Vite, Tailwind CSS, HTML & CSS, JavaScript
+- **UI & UX Design:** Minimalist mobile layouts, user flow architecture, light/dark design systems
+- **Programming & Machine Learning:** Python, NumPy, Pandas, Scikit-Learn, Google Colab
+- **Tools & Databases:** Firebase, Git, GitHub, VS Code
+
+## Experience
+- **Freelance Mobile & Web Developer (2026 – Present):** Built and deployed responsive client websites including BLUEPRINT Studio (inblueprintstudio.com) using React and Vite. Developed cross-platform mobile applications with Flutter & Dart including DailyFlow.
+- **Machine Learning & Data Science (2026 – Present):** Pursuing Certified Machine Learning Engineer 3.0 (Noob Dev). Practicing data preprocessing, categorical encoding, train-test splitting, and feature scaling in Python and Google Colab.
+
+## Education & Certifications
+- **Nalanda College (2024 – 2026):** G.C.E. Advanced Level — Physical Science Stream
+- **DP Education IT Campus (2025 – Present):** Python Programming (Completed) & Flutter Mobile App Development (Ongoing)
+- **Noob Dev (2026 – Present):** Certified Machine Learning Engineer 3.0 (In Progress)
+- **Aquinas College of Higher Studies (2026 – Present):** Diploma in English (In Progress)
+
+## Featured Projects
+- **Notes Sphere:** High-performance offline note-taking mobile app built with Flutter, Dart, and Hive NoSQL. Repository: https://github.com/Viharapahasara/Note-sphere
+- **Mobile UI & Flow Architecture (DailyFlow):** Clean minimalist mobile UI layouts and user flows with light/dark experiences. Repository: https://github.com/Viharapahasara/DailyFlow
+
+## Frequently Asked Questions (AEO)
+- **Who is Vihara Pahasara?** A student and freelance software developer in Colombo, Sri Lanka who builds Flutter mobile apps, modern websites, UI/UX interfaces, and Python ML workflows.
+- **Is Vihara Pahasara available for freelance work?** Yes. Contact via email (hmviharapahasara@gmail.com) or WhatsApp (+94 78 160 2996).
+- **Where can I see Vihara Pahasara's code and social profiles?** GitHub (github.com/Viharapahasara), Instagram (@viharapahasara), and TikTok (@viharapahasara).

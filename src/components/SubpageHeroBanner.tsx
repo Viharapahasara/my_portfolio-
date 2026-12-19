@@ -108,10 +108,7 @@ export function SubpageHeroBanner({section}: {section: SubpageSection}) {
         {/* Visual Stage: Contained character+display stage on mobile, full-height layered stage on sm+ */}
         <div className="relative mt-2 h-[245px] w-full overflow-hidden sm:static sm:my-auto sm:mt-0 sm:h-auto sm:overflow-visible">
           {/* Giant Background Display Text spanning full width behind character head/shoulders */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none select-none relative z-10 flex h-full items-start justify-center px-3 pt-2 sm:h-auto sm:items-center sm:px-0 sm:py-2"
-          >
+          <div className="pointer-events-none select-none relative z-10 flex h-full items-start justify-center px-3 pt-2 sm:h-auto sm:items-center sm:px-0 sm:py-2">
             <CartoonHeadline
               text={cfg.giantTitle}
               as="h1"
