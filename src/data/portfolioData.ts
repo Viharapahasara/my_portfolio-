@@ -458,7 +458,7 @@ export const PROJECTS: ProjectItem[] = [
   summary:
     'A sleek, offline-first note-taking and daily task management mobile app built with Flutter and Hive, featuring categorized notes, real-time search, progress tracking, and a Forest & Sage Green dual Light/Dark UI.',
 },
- /* {
+  {
     id: 'blueprint-studio',
     title: 'BLUEPRINT Studio',
     category: 'mobile-web',
@@ -472,7 +472,7 @@ export const PROJECTS: ProjectItem[] = [
     coverImage: 'https://drive.google.com/file/d/1fAfDgWJPPOXsko8XyT5CUcwj29Z8vJOZ/view?usp=drive_link',
     summary:
       'Responsive, SEO- and GEO-optimized website built in a private collaboration for Colombo creative studio BLUEPRINT Studio, featuring a midnight-navy dark theme, interactive media archive, and direct lead-generation flow.',
-  },*/
+  },
 
   
 
